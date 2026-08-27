@@ -11,6 +11,7 @@ import (
 	"bufio"
 	"bytes"
 	"encoding/binary"
+	"errors"
 	"fmt"
 	"log"
 	"os"
@@ -120,7 +121,7 @@ func main() {
 		for {
 			record, err := rd.Read()
 			if err != nil {
-				if perf.IsClosed(err) {
+				if errors.Is(err, perf.ErrClosed) {
 					return
 				}
 				log.Printf("perf read error: %v", err)

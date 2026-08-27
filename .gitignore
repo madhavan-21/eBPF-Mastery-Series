@@ -2,6 +2,7 @@
 *.o
 loader
 *.sum
+vmlinux.h
 
 # macOS
 .DS_Store
